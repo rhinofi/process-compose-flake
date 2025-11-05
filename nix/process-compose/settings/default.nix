@@ -130,6 +130,7 @@ in
         pkgs.writeTextFile {
           name = "process-compose-${name}.json";
           text = builtins.toJSON attrs;
+          derivationArgs.__impure = config.impure;
         };
     in
     {

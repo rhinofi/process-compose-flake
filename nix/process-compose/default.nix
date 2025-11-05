@@ -33,6 +33,11 @@ in
         Set to null if there is no "test" process.
       '';
     };
+    impure = mkOption {
+      description = "Set __impure on output derivations, which is needed if any of their inputs are impure. NOTE: requires following experimental-features to be enabled: impure-derivations ca-derivations, experimental-features. See: https://nix.dev/manual/nix/2.32/development/experimental-features#xp-feature-impure-derivations";
+      type = types.bool;
+      default = false;
+    };
   };
 
   config.outputs =
@@ -49,6 +54,7 @@ in
 
             ${config.cli.postHook}
           '';
+          derivationArgs.__impure = config.impure;
         };
     in
     {
